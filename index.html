@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pulso - Descubra. Explore. Viva.</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     :root { --primary: #01875f; --primary-hover: #016e4d; --bg: #ffffff; --text: #202124; --muted: #5f6368; --border: #e8eaed; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -23,15 +22,40 @@
     .stats strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 3px; }
     .divider { width: 1px; background: var(--border); }
 
-    /* Botão */
-    .btn { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; border: none; cursor: pointer; background: var(--primary); color: #fff; transition: 0.2s; }
-    .btn:hover { background: var(--primary-hover); }
+    /* Botão Bonito Estilo Google Play */
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      background: linear-gradient(135deg, #01875f 0%, #00a876 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(1, 135, 95, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(1, 135, 95, 0.45);
+    }
+    .btn-download:active {
+      transform: translateY(1px);
+    }
+    .btn-download svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
 
     /* Caixa de Instruções e QR Code */
     .box-info { background: #f8f9fa; border: 1px solid var(--border); padding: 14px; border-radius: 10px; font-size: 13px; color: #3c4043; margin-top: 16px; line-height: 1.55; }
-    .qr-box { text-align: center; padding: 24px 20px; background: #f8f9fa; border-radius: 12px; margin-top: 16px; border: 1px solid var(--border); }
-    #qrcode { display: flex; justify-content: center; margin: 16px auto; }
-    #qrcode img, #qrcode canvas { border-radius: 8px; padding: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .qr-box { text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; margin-top: 16px; border: 1px solid var(--border); }
+    .qr-box img { width: 150px; height: 150px; border-radius: 8px; padding: 6px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-top: 8px; }
     .hidden { display: none !important; }
 
     /* Galeria de Banners estilo Google Play */
@@ -65,24 +89,24 @@
     <div><strong>Livre</strong>Classificação</div>
   </div>
 
-  <div id="mobileArea">
-    <a href="https://github.com" class="btn">
-      Instalar Aplicativo (Android)
-    </a>
-    <div class="box-info">
-      <strong>Como concluir a instalação no celular:</strong><br>
-      1. Toque no botão verde <b>Instalar Aplicativo</b> acima.<br>
-      2. Abra o arquivo <b>Pulso.apk</b> baixado.<br>
-      3. Se o Android solicitar permissão, toque em <b>Configurações &gt; Permitir desta fonte</b> e depois em <b>Instalar</b>.
-    </div>
+  <!-- Botão Principal Visível em Todos os Aparelhos -->
+  <a href="https://github.com" class="btn-download">
+    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+    Instalar Aplicativo (Android)
+  </a>
+
+  <!-- Instruções para Celular -->
+  <div id="mobileInfo" class="box-info">
+    <strong>Como concluir a instalação no celular:</strong><br>
+    1. Toque no botão verde <b>Instalar Aplicativo</b> acima.<br>
+    2. Abra o arquivo <b>Pulso.apk</b> baixado.<br>
+    3. Se o Android solicitar permissão, toque em <b>Configurações &gt; Permitir desta fonte</b> e depois em <b>Instalar</b>.
   </div>
 
-  <div id="desktopArea" class="hidden">
-    <div class="qr-box">
-      <p style="margin-top:0;font-weight:600;font-size:15px;">Aponte a câmera do celular para baixar o Pulso</p>
-      <div id="qrcode"></div>
-      <p style="margin-bottom:0;font-size:13px;color:#5f6368;">Ou <a href="https://github.com" style="color:#01875f;font-weight:600;">baixe o arquivo Pulso.apk no computador</a></p>
-    </div>
+  <!-- QR Code para quem acessa pelo Computador -->
+  <div id="desktopQr" class="qr-box hidden">
+    <p style="margin:0;font-weight:600;font-size:14px;">Ou aponte a câmera do celular para abrir direto no aparelho:</p>
+    <img src="https://qrserver.com" alt="QR Code Pulso">
   </div>
 
   <!-- Carrossel com os 3 Banners -->
@@ -102,15 +126,8 @@
 <script>
   const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
   if (!isMobile) {
-    document.getElementById("mobileArea").classList.add("hidden");
-    document.getElementById("desktopArea").classList.remove("hidden");
-    new QRCode(document.getElementById("qrcode"), {
-      text: "https://github.io",
-      width: 170,
-      height: 170,
-      colorDark : "#202124",
-      colorLight : "#ffffff"
-    });
+    document.getElementById("mobileInfo").classList.add("hidden");
+    document.getElementById("desktopQr").classList.remove("hidden");
   }
 </script>
 </body>

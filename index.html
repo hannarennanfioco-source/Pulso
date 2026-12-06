@@ -52,11 +52,8 @@
       fill: currentColor;
     }
 
-    /* Caixa de Instruções e QR Code */
+    /* Caixa de Instruções */
     .box-info { background: #f8f9fa; border: 1px solid var(--border); padding: 14px; border-radius: 10px; font-size: 13px; color: #3c4043; margin-top: 16px; line-height: 1.55; }
-    .qr-box { text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; margin-top: 16px; border: 1px solid var(--border); }
-    .qr-box img { width: 150px; height: 150px; border-radius: 8px; padding: 6px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-top: 8px; }
-    .hidden { display: none !important; }
 
     /* Galeria de Banners estilo Google Play */
     .screenshots { display: flex; gap: 14px; overflow-x: auto; padding: 24px 0 12px; scroll-snap-type: x mandatory; }
@@ -89,24 +86,18 @@
     <div><strong>Livre</strong>Classificação</div>
   </div>
 
-  <!-- Botão Principal Visível em Todos os Aparelhos -->
+  <!-- Botão Principal -->
   <a href="https://github.com" class="btn-download">
     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
     Instalar Aplicativo (Android)
   </a>
 
   <!-- Instruções para Celular -->
-  <div id="mobileInfo" class="box-info">
+  <div class="box-info">
     <strong>Como concluir a instalação no celular:</strong><br>
     1. Toque no botão verde <b>Instalar Aplicativo</b> acima.<br>
     2. Abra o arquivo <b>Pulso.apk</b> baixado.<br>
     3. Se o Android solicitar permissão, toque em <b>Configurações &gt; Permitir desta fonte</b> e depois em <b>Instalar</b>.
-  </div>
-
-  <!-- QR Code para quem acessa pelo Computador -->
-  <div id="desktopQr" class="qr-box hidden">
-    <p style="margin:0;font-weight:600;font-size:14px;">Ou aponte a câmera do celular para abrir direto no aparelho:</p>
-    <img src="https://qrserver.com" alt="QR Code Pulso">
   </div>
 
   <!-- Carrossel com os 3 Banners -->
@@ -122,13 +113,5 @@
     <p>Virou evento? Cadastre gratuitamente em segundos e coloque seu lugar no mapa para milhares de pessoas descobrirem.</p>
   </div>
 </div>
-
-<script>
-  const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (!isMobile) {
-    document.getElementById("mobileInfo").classList.add("hidden");
-    document.getElementById("desktopQr").classList.remove("hidden");
-  }
-</script>
 </body>
 </html>
